@@ -3,7 +3,7 @@ Name: Julio Vigoreaux
 Section: CS230-5
 Data: Airbnb listings for Cambridge, MA (airbnb_camb_listings.csv), from
       Inside Airbnb (insideairbnb.com), September 2026, CC BY 4.0
-URL: add after deploying
+URL: https://cambridge-airbnb-finder.streamlit.app
 
 Description:
 This Streamlit app helps a college student coming to Cambridge for a
@@ -17,7 +17,14 @@ LLM used: Claude (Anthropic)
 """
 # Run with: streamlit run app.py
 
-# DEPLOY block and link go here after deploying.
+#[DEPLOY]
+# Link: https://cambridge-airbnb-finder.streamlit.app
+#
+# requirements.txt lists streamlit, pandas, pydeck and matplotlib
+# (matplotlib doesn't come with the others; os is built into Python).
+# I uploaded app.py, requirements.txt and the data folder, so the path
+# data/airbnb_camb_listings.csv works the same online. My checks matched
+# my computer (Agassiz, 60 nights: $99 gave 28, $100 gave 31).
 
 import os
 import matplotlib.pyplot as plt
@@ -410,7 +417,7 @@ if loaded:
             for room in trusted["room_type"]:
                 dot_colors.append(ROOM_TYPES[room]["color"])
 
-            # ---------- Scatter chart (16-visualization slides) ----------
+            # ---------- Scatter chart ----------
             # One dot per listing: reviews along the bottom, price up the
             # side. The best picks sit low and to the right: many reviews,
             # low price.
